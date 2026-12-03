@@ -57,3 +57,648 @@ td a:hover{color:var(--gold2)}
 footer{display:flex;justify-content:space-between;gap:12px;padding:26px 0 38px;color:var(--muted);font-size:9px;letter-spacing:1px;border-top:1px solid var(--line);margin-top:35px}
 @media(max-width:760px){.wrap{padding:0 16px}.top{padding:12px 16px}.hero{min-height:auto;padding:48px 0 35px}.hero-crest{width:27%;max-height:190px}.hero h1{font-size:clamp(52px,11vw,76px)}.stats{gap:22px}.section-heading{align-items:stretch;flex-direction:column}.tools{flex-direction:column}input{min-width:0;width:100%}.ranking-grid{grid-template-columns:1fr}}
 @media(max-width:460px){.hero-crest{width:100px;position:absolute;right:-8px;top:35px;opacity:.28}.hero-copy{z-index:1}.hero h1{font-size:56px}.stats{gap:17px}.stats b{font-size:27px}.stats small{font-size:8px}.ranking-card{padding:16px}footer{flex-direction:column}}
+
+
+/* =========================================
+   BLACK SHEEP PORTAL
+   Nuevos estilos del portal principal
+   ========================================= */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 95px;
+}
+
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #0a0908ed;
+    backdrop-filter: blur(14px);
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.main-nav a {
+    color: #aaa198;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    transition: color .2s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--gold2);
+}
+
+.voobly-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold2);
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    border: 1px solid #c7a45a66;
+    border-radius: 5px;
+    padding: 10px 13px;
+    transition: .2s;
+}
+
+.voobly-link:hover {
+    background: #c7a45a18;
+    border-color: var(--gold);
+}
+
+.voobly-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 9px #75c99b99;
+}
+
+.external-arrow {
+    font-size: 13px;
+}
+
+/* PORTADA */
+
+.portal-hero {
+    min-height: 475px;
+    padding-top: 65px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid var(--line);
+}
+
+.portal-hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    right: 5%;
+    top: -130px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #c7a45a13, transparent 68%);
+    pointer-events: none;
+}
+
+.portal-hero h1 {
+    font-size: clamp(65px, 8vw, 105px);
+    line-height: .88;
+}
+
+.portal-hero h1 em {
+    color: var(--gold2);
+}
+
+.portal-hero p {
+    max-width: 460px;
+    line-height: 1.8;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 27px;
+}
+
+.primary-action,
+.secondary-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 43px;
+    padding: 0 17px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.primary-action {
+    background: linear-gradient(135deg, #e1bd70, #a77b35);
+    color: #17110a;
+    border: 1px solid #e1bd70;
+}
+
+.primary-action:hover {
+    filter: brightness(1.13);
+    transform: translateY(-2px);
+}
+
+.primary-action span {
+    font-size: 15px;
+}
+
+.secondary-action {
+    color: var(--gold2);
+    border: 1px solid #c7a45a55;
+    background: #c7a45a0b;
+}
+
+.secondary-action:hover {
+    background: #c7a45a1c;
+    border-color: var(--gold);
+}
+
+.hero-art {
+    position: relative;
+    width: min(38%, 390px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.hero-art-glow {
+    position: absolute;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, #c7a45a22 0%, #c7a45a08 42%, transparent 70%);
+}
+
+.portal-hero .hero-crest {
+    position: relative;
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 35px #000) drop-shadow(0 0 18px #c7a45a25);
+    opacity: 1;
+}
+
+.crest-caption {
+    position: relative;
+    margin-top: 8px;
+    color: #a58a59;
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+.hero-watermark {
+    position: absolute;
+    right: 0;
+    bottom: -90px;
+    font: 800 230px 'Barlow Condensed', sans-serif;
+    color: #ffffff04;
+    pointer-events: none;
+}
+
+/* ESTADÍSTICAS */
+
+.portal-hero .stats {
+    gap: 40px;
+    margin-top: 34px;
+}
+
+.portal-hero .stats > div {
+    position: relative;
+}
+
+.portal-hero .stats > div:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -21px;
+    top: 5px;
+    height: 34px;
+    border-right: 1px solid #ffffff1b;
+}
+
+/* SECCIONES DEL PORTAL */
+
+.portal-sections {
+    padding: 54px 0 58px;
+    border-bottom: 1px solid var(--line);
+}
+
+.portal-heading {
+    margin-bottom: 25px;
+}
+
+.section-index {
+    color: #77664b;
+    font: 600 10px Inter, sans-serif;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+.portal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.portal-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 205px;
+    padding: 22px;
+    overflow: hidden;
+    color: var(--text);
+    text-decoration: none;
+    background: linear-gradient(145deg, #191511, #100e0c 75%);
+    border: 1px solid #59432380;
+    border-radius: 9px;
+    transition: transform .25s, border-color .25s, background .25s;
+}
+
+.portal-card::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    right: -70px;
+    bottom: -85px;
+    border-radius: 50%;
+    background: #c7a45a0a;
+    transition: .25s;
+}
+
+.portal-card:hover {
+    transform: translateY(-4px);
+    border-color: #c7a45a;
+    background: linear-gradient(145deg, #211a11, #100e0c 75%);
+}
+
+.portal-card:hover::after {
+    background: #c7a45a1c;
+    transform: scale(1.4);
+}
+
+.portal-card-number {
+    position: absolute;
+    top: 17px;
+    right: 19px;
+    color: #756044;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.portal-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 19px;
+    color: var(--gold2);
+    font-size: 24px;
+    border: 1px solid #c7a45a55;
+    border-radius: 7px;
+    background: #c7a45a0c;
+}
+
+.portal-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-width: 90%;
+}
+
+.portal-card-content small {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+}
+
+.portal-card-content strong {
+    font: 700 27px 'Barlow Condensed', sans-serif;
+    color: #f0d18b;
+}
+
+.portal-card-content > span {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+.portal-card-arrow {
+    position: absolute;
+    right: 19px;
+    bottom: 19px;
+    color: var(--gold);
+    font-size: 18px;
+    transition: transform .2s;
+}
+
+.portal-card:hover .portal-card-arrow {
+    transform: translate(3px, -3px);
+}
+
+.portal-card-featured {
+    border-color: #9b773c;
+    background: linear-gradient(145deg, #251d12, #110e0b 80%);
+}
+
+/* RANKING */
+
+.rankings {
+    padding-top: 58px;
+    padding-bottom: 35px;
+    border-bottom: 1px solid var(--line);
+}
+
+#ranking {
+    scroll-margin-top: 100px;
+}
+
+/* SECCIONES EN PREPARACIÓN */
+
+.coming-sections {
+    padding: 48px 0 5px;
+    scroll-margin-top: 100px;
+}
+
+.coming-sections .section-heading {
+    margin-bottom: 18px;
+}
+
+.coming-panel {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    min-height: 105px;
+    padding: 22px;
+    background: linear-gradient(100deg, #191511, #100e0c);
+    border: 1px solid #59432380;
+    border-radius: 8px;
+}
+
+.coming-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 53px;
+    height: 53px;
+    flex-shrink: 0;
+    color: var(--gold2);
+    font-size: 27px;
+    border: 1px solid #c7a45a55;
+    border-radius: 7px;
+    background: #c7a45a0c;
+}
+
+.coming-panel strong {
+    color: var(--gold2);
+    font: 700 18px 'Barlow Condensed', sans-serif;
+    letter-spacing: 1.5px;
+}
+
+.coming-panel p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 5px 0 0;
+}
+
+/* PIE */
+
+footer {
+    align-items: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .main-nav {
+        gap: 14px;
+    }
+
+    .main-nav a {
+        font-size: 10px;
+    }
+
+    .portal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .portal-hero {
+        min-height: 420px;
+    }
+
+    .hero-art {
+        width: 34%;
+    }
+}
+
+@media (max-width: 680px) {
+    .top {
+        min-height: 70px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .brand-logo {
+        width: 43px;
+        height: 43px;
+    }
+
+    .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        overflow-x: auto;
+        padding: 7px 0 3px;
+        gap: 18px;
+    }
+
+    .main-nav a {
+        white-space: nowrap;
+        font-size: 10px;
+    }
+
+    .voobly-link {
+        margin-left: auto;
+        padding: 8px 10px;
+    }
+
+    .portal-hero {
+        min-height: 0;
+        padding: 47px 0 38px;
+    }
+
+    .portal-hero .hero-crest {
+        width: 100%;
+        max-height: 190px;
+    }
+
+    .hero-art {
+        width: 30%;
+    }
+
+    .portal-hero h1 {
+        font-size: clamp(49px, 10vw, 70px);
+    }
+
+    .portal-hero .stats {
+        gap: 23px;
+    }
+
+    .portal-hero .stats > div:not(:last-child)::after {
+        right: -13px;
+    }
+
+    .portal-grid {
+        gap: 10px;
+    }
+
+    .portal-card {
+        min-height: 190px;
+        padding: 16px;
+    }
+
+    .portal-card-content strong {
+        font-size: 24px;
+    }
+
+    .portal-card-content > span {
+        font-size: 10px;
+    }
+
+    .section-index {
+        display: none;
+    }
+}
+
+@media (max-width: 460px) {
+    .portal-hero {
+        display: block;
+    }
+
+    .portal-hero .hero-copy {
+        max-width: 100%;
+    }
+
+    .portal-hero .hero-art {
+        position: absolute;
+        right: 0;
+        top: 48px;
+        width: 115px;
+        opacity: .23;
+        pointer-events: none;
+    }
+
+    .portal-hero .hero-crest {
+        max-height: 130px;
+    }
+
+    .portal-hero h1 {
+        font-size: 53px;
+        letter-spacing: -1.5px;
+    }
+
+    .portal-hero p {
+        max-width: 310px;
+        font-size: 12px;
+    }
+
+    .hero-actions {
+        gap: 8px;
+    }
+
+    .primary-action,
+    .secondary-action {
+        padding: 0 11px;
+        font-size: 9px;
+    }
+
+    .portal-hero .stats {
+        gap: 17px;
+    }
+
+    .portal-hero .stats b {
+        font-size: 26px;
+    }
+
+    .portal-hero .stats small {
+        font-size: 7px;
+        letter-spacing: .8px;
+    }
+
+    .portal-hero .stats > div:not(:last-child)::after {
+        right: -10px;
+    }
+
+    .portal-sections {
+        padding-top: 38px;
+    }
+
+    .portal-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .portal-card {
+        min-height: 180px;
+        padding: 14px;
+    }
+
+    .portal-card-icon {
+        width: 37px;
+        height: 37px;
+        font-size: 21px;
+        margin-bottom: 13px;
+    }
+
+    .portal-card-content {
+        max-width: 100%;
+    }
+
+    .portal-card-content small {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .portal-card-content strong {
+        font-size: 22px;
+    }
+
+    .portal-card-content > span {
+        font-size: 9px;
+        line-height: 1.5;
+    }
+
+    .portal-card-number {
+        top: 13px;
+        right: 13px;
+        font-size: 8px;
+    }
+
+    .portal-card-arrow {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .coming-panel {
+        padding: 16px;
+        gap: 13px;
+    }
+
+    .coming-symbol {
+        width: 43px;
+        height: 43px;
+        font-size: 22px;
+    }
+
+    .coming-panel p {
+        font-size: 10px;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

@@ -4,110 +4,189 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0a0908">
-    <title>Black Sheep | Ranking History</title>
+    <meta name="description" content="Portal oficial de Black Sheep. Comunidad, rankings y actividad competitiva de Age of Empires II.">
+    <title>Black Sheep | Clan Portal</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
+
 <header class="top">
-    <a class="brand" href="/">
-        <img class="brand-logo" src="{{ url_for('static', filename='images/black-sheep-emblem.webp') }}" alt="Emblema Black Sheep">
-        <span class="brand-copy"><b>BLACK SHEEP</b><small>RANKING HISTORY</small></span>
+    <a class="brand" href="{{ url_for('index') }}">
+        <img class="brand-logo"
+             src="{{ url_for('static', filename='images/black-sheep-emblem.webp') }}"
+             alt="Emblema Black Sheep">
+        <span class="brand-copy">
+            <b>BLACK SHEEP</b>
+            <small>AMONG SHEEP, WE ARE WOLVES</small>
+        </span>
     </a>
-    <span class="live"><i></i> VOOBLY DATA</span>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+        <a href="{{ url_for('index') }}" class="active">Inicio</a>
+        <a href="{{ url_for('portal_section', section='miembros') }}">El clan</a>
+        <a href="{{ url_for('ranking') }}">Ranking</a>
+        <a href="{{ url_for('portal_section', section='torneos') }}">Torneos</a>
+        <a href="{{ url_for('portal_section', section='noticias') }}">Noticias</a>
+    </nav>
+
+    <a class="voobly-link"
+       href="https://www.voobly.com/"
+       target="_blank"
+       rel="noopener">
+        <span class="voobly-dot"></span>
+        VOOBLY
+        <span class="external-arrow">↗</span>
+    </a>
 </header>
 
 <main class="wrap">
-    <section class="hero">
+
+    <!-- PORTADA PRINCIPAL -->
+    <section class="hero portal-hero">
         <div class="hero-copy">
-            <small class="eyebrow">AMONG SHEEP, WE ARE WOLVES</small>
-            <h1>THE <em>RANKING</em><br>NEVER SLEEPS.</h1>
-            <p>El historial competitivo de Black Sheep. Cada punto cuenta.</p>
+            <small class="eyebrow">WELCOME TO THE BLACK SHEEP CLAN</small>
+
+            <h1>AMONG SHEEP,<br><em>WE ARE WOLVES.</em></h1>
+
+            <p>
+                No seguimos al rebaño. Forjamos nuestra propia historia.
+                Bienvenido al portal oficial de Black Sheep.
+            </p>
+
+            <div class="hero-actions">
+                <a class="primary-action" href="{{ url_for('ranking') }}">
+                    EXPLORAR RANKING <span>↗</span>
+                </a>
+                <a class="secondary-action"
+                   href="{{ url_for('portal_section', section='miembros') }}">
+                    CONOCER EL CLAN
+                </a>
+            </div>
+
             <div class="stats">
-                <div><b>{{ latest.record_count if latest else 0 }}</b><small>REGISTROS ACTUALES</small></div>
-                <div><b>{{ total_captures }}</b><small>CAPTURAS HISTÓRICAS</small></div>
-                <div><b>60 MIN</b><small>FRECUENCIA OBJETIVO</small></div>
+                <div>
+                    <b>{{ latest.record_count if latest else 0 }}</b>
+                    <small>REGISTROS ACTUALES</small>
+                </div>
+                <div>
+                    <b>{{ total_captures }}</b>
+                    <small>CAPTURAS HISTÓRICAS</small>
+                </div>
+                <div>
+                    <b>BSh</b>
+                    <small>BLACK SHEEP CLAN</small>
+                </div>
             </div>
         </div>
-        <img class="hero-crest" src="{{ url_for('static', filename='images/black-sheep-crest.webp') }}" alt="Escudo heráldico Black Sheep">
+
+        <div class="hero-art">
+            <div class="hero-art-glow"></div>
+            <img class="hero-crest"
+                 src="{{ url_for('static', filename='images/black-sheep-crest.webp') }}"
+                 alt="Escudo heráldico Black Sheep">
+            <span class="crest-caption">EST. BLACK SHEEP</span>
+        </div>
+
+        <div class="hero-watermark">BSh</div>
     </section>
 
-    <section class="rankings">
-        <div class="section-heading">
+    <!-- ACCESOS A PÁGINAS INDEPENDIENTES -->
+    <section class="portal-sections">
+        <div class="section-heading portal-heading">
             <div>
-                <small class="eyebrow">COMPETITIVE LADDER</small>
-                <h2>Rankings <em>RM</em></h2>
-                <p class="section-note">Consulta el podio y despliega la clasificación completa cuando quieras.</p>
+                <small class="eyebrow">EXPLORE OUR WORLD</small>
+                <h2>EL <em>PORTAL</em> DEL CLAN</h2>
+                <p class="section-note">
+                    Todo lo que necesitas saber sobre Black Sheep, en un solo lugar.
+                </p>
             </div>
-            <div class="tools">
-                <input id="search" type="search" placeholder="Buscar jugador..." aria-label="Buscar jugador">
-                <select id="ladder" aria-label="Filtrar modalidad">
-                    <option value="">Todas las modalidades</option>
-                    <option value="RM - 1v1">RM - 1v1</option>
-                    <option value="RM - Team Games">RM - Team Games</option>
-                </select>
-            </div>
+            <span class="section-index">01 / THE CLAN</span>
         </div>
 
-        {% set onevone = records|selectattr('ladder', 'equalto', 'RM - 1v1')|sort(attribute='rating', reverse=true)|list %}
-        {% set teamgames = records|selectattr('ladder', 'equalto', 'RM - Team Games')|sort(attribute='rating', reverse=true)|list %}
+        <div class="portal-grid">
 
-        <div class="ranking-grid">
-            {% for mode, title, subtitle, players in [
-                ('RM - 1v1', 'RM 1v1', 'INDIVIDUAL LADDER', onevone),
-                ('RM - Team Games', 'RM TEAM GAMES', 'TEAM LADDER', teamgames)
-            ] %}
-            <article class="ranking-card" data-ranking="{{ mode }}">
-                <div class="card-top">
-                    <div><small class="eyebrow">{{ subtitle }}</small><h3>{{ title }}</h3></div>
-                    <span class="player-count">{{ players|length }} registros</span>
-                </div>
+            <a class="portal-card portal-card-featured"
+               href="{{ url_for('ranking') }}">
+                <span class="portal-card-number">01</span>
+                <span class="portal-card-icon">♛</span>
+                <span class="portal-card-content">
+                    <small>COMPETITIVE RECORDS</small>
+                    <strong>Ranking</strong>
+                    <span>Clasificaciones RM 1v1 y Team Games, posiciones e historial de jugadores.</span>
+                </span>
+                <span class="portal-card-arrow">↗</span>
+            </a>
 
-                <div class="podium-preview">
-                    {% for r in players[:3] %}
-                    <div class="preview-row" data-name="{{ r.player_name|lower }}">
-                        <span class="preview-position">{{ loop.index }}</span>
-                        <span class="preview-name">{{ r.player_name }}</span>
-                        <strong class="preview-rating">{{ r.rating }}</strong>
-                    </div>
-                    {% else %}
-                    <div class="no-players">Todavía no hay registros para esta modalidad.</div>
-                    {% endfor %}
-                </div>
+            <a class="portal-card"
+               href="{{ url_for('portal_section', section='torneos') }}">
+                <span class="portal-card-number">02</span>
+                <span class="portal-card-icon">⚔</span>
+                <span class="portal-card-content">
+                    <small>COMPETITION</small>
+                    <strong>Torneos</strong>
+                    <span>Competencias, enfrentamientos y próximos desafíos.</span>
+                </span>
+                <span class="portal-card-arrow">↗</span>
+            </a>
 
-                <button class="toggle-ranking" type="button" aria-expanded="false">
-                    <span>Ver ranking completo</span><span class="toggle-icon">＋</span>
-                </button>
+            <a class="portal-card"
+               href="{{ url_for('portal_section', section='miembros') }}">
+                <span class="portal-card-number">03</span>
+                <span class="portal-card-icon">♟</span>
+                <span class="portal-card-content">
+                    <small>THE BROTHERHOOD</small>
+                    <strong>Miembros</strong>
+                    <span>Conoce a los integrantes de nuestra comunidad.</span>
+                </span>
+                <span class="portal-card-arrow">↗</span>
+            </a>
 
-                <div class="full-ranking" hidden>
-                    <div class="tablebox">
-                        <table>
-                            <thead><tr><th>#</th><th>JUGADOR</th><th>RATING</th><th>VICTORIAS</th><th>DERROTAS</th><th>RACHA</th></tr></thead>
-                            <tbody>
-                                {% for r in players %}
-                                <tr data-name="{{ r.player_name|lower }}">
-                                    <td class="gold">{{ loop.index }}</td>
-                                    <td><a href="/api/history/{{ r.player_id }}">{{ r.player_name }}</a></td>
-                                    <td class="gold rating">{{ r.rating }}</td>
-                                    <td>{{ r.wins }}</td><td>{{ r.losses }}</td>
-                                    <td class="{% if r.streak > 0 %}up{% elif r.streak < 0 %}down{% endif %}">{{ "%+d"|format(r.streak) }}</td>
-                                </tr>
-                                {% else %}
-                                <tr><td colspan="6" class="empty">Sin jugadores registrados.</td></tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </article>
-            {% endfor %}
+            <a class="portal-card"
+               href="{{ url_for('portal_section', section='capitanes') }}">
+                <span class="portal-card-number">04</span>
+                <span class="portal-card-icon">⚜</span>
+                <span class="portal-card-content">
+                    <small>LEADERSHIP</small>
+                    <strong>Capitanes</strong>
+                    <span>Organización y responsables del clan.</span>
+                </span>
+                <span class="portal-card-arrow">↗</span>
+            </a>
+
+            <a class="portal-card"
+               href="{{ url_for('portal_section', section='descargas') }}">
+                <span class="portal-card-number">05</span>
+                <span class="portal-card-icon">⇩</span>
+                <span class="portal-card-content">
+                    <small>RESOURCES</small>
+                    <strong>Descargas</strong>
+                    <span>Recursos, archivos y herramientas para los miembros.</span>
+                </span>
+                <span class="portal-card-arrow">↗</span>
+            </a>
+
+            <a class="portal-card"
+               href="{{ url_for('portal_section', section='noticias') }}">
+                <span class="portal-card-number">06</span>
+                <span class="portal-card-icon">✦</span>
+                <span class="portal-card-content">
+                    <small>CLAN UPDATES</small>
+                    <strong>Noticias</strong>
+                    <span>Novedades, anuncios y actividad de Black Sheep.</span>
+                </span>
+                <span class="portal-card-arrow">↗</span>
+            </a>
+
         </div>
     </section>
 
     <footer>
         <span>BLACK SHEEP · BSh</span>
-        <span>{% if latest %}Última captura: {{ latest.captured_at }}{% else %}Esperando primera captura{% endif %}</span>
+        <span>AMONG SHEEP, WE ARE WOLVES</span>
+        <span>OFFICIAL CLAN PORTAL</span>
     </footer>
+
 </main>
-<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
 </body>
 </html>

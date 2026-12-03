@@ -42,28 +42,17 @@ def db_url():
 
     url = os.environ.get("DATABASE_URL")
 
-    # --------------------------------------------------------
     # SQLITE LOCAL
-    # --------------------------------------------------------
-
     if not url:
-
-        DB_PATH.parent.mkdir(
-            parents=True,
-            exist_ok=True
-        )
+        DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
         return URL.create(
             "sqlite",
             database=str(DB_PATH)
         )
 
-    # --------------------------------------------------------
     # NORMALIZAR POSTGRESQL
-    # --------------------------------------------------------
-
     if url.startswith("postgres://"):
-
         url = url.replace(
             "postgres://",
             "postgresql+psycopg://",
@@ -71,7 +60,6 @@ def db_url():
         )
 
     elif url.startswith("postgresql://"):
-
         url = url.replace(
             "postgresql://",
             "postgresql+psycopg://",
@@ -82,9 +70,6 @@ def db_url():
 
 
 DATABASE_URL = db_url()
-
-# Detectar SQLite sin utilizar propiedades de URL
-# sobre una cadena de texto.
 
 es_sqlite = (
     isinstance(DATABASE_URL, URL)
@@ -102,7 +87,6 @@ es_sqlite = (
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True,
-
     connect_args=(
         {"check_same_thread": False}
         if es_sqlite
@@ -244,11 +228,10 @@ def init_db():
 
 
 # ============================================================
-# PÁGINA PRINCIPAL
+# CONSULTA COMPARTIDA DEL RANKING
 # ============================================================
 
-@app.route("/")
-def index():
+def get_ranking_data():
 
     with engine.connect() as conn:
 
@@ -293,11 +276,97 @@ def index():
             ).select_from(captures)
         ).scalar_one()
 
+    return latest, records, total_captures
+
+
+# ============================================================
+# PÁGINA PRINCIPAL
+# ============================================================
+
+@app.route("/")
+def index():
+
+    latest, records, total_captures = get_ranking_data()
+
     return render_template(
         "index.html",
         latest=latest,
         records=records,
         total_captures=total_captures
+    )
+
+
+# ============================================================
+# PÁGINA RANKING
+# ============================================================
+
+@app.route("/ranking")
+def ranking():
+
+    latest, records, total_captures = get_ranking_data()
+
+    return render_template(
+        "ranking.html",
+        latest=latest,
+        records=records,
+        total_captures=total_captures
+    )
+
+
+# ============================================================
+# SECCIONES DEL PORTAL
+# ============================================================
+
+SECTIONS = {
+    "torneos": {
+        "title": "Torneos",
+        "subtitle": "COMPETITION",
+        "description": "Torneos, enfrentamientos y competencias de Black Sheep.",
+        "number": "02"
+    },
+
+    "miembros": {
+        "title": "Miembros",
+        "subtitle": "THE BROTHERHOOD",
+        "description": "Conoce a los integrantes de nuestra comunidad.",
+        "number": "03"
+    },
+
+    "capitanes": {
+        "title": "Capitanes",
+        "subtitle": "LEADERSHIP",
+        "description": "Organización y liderazgo de nuestro clan.",
+        "number": "04"
+    },
+
+    "descargas": {
+        "title": "Descargas",
+        "subtitle": "RESOURCES",
+        "description": "Archivos, herramientas y recursos para nuestros miembros.",
+        "number": "05"
+    },
+
+    "noticias": {
+        "title": "Noticias",
+        "subtitle": "LATEST UPDATES",
+        "description": "Novedades, anuncios y acontecimientos de Black Sheep.",
+        "number": "06"
+    }
+}
+
+
+@app.route("/<section>")
+def portal_section(section):
+
+    page = SECTIONS.get(section)
+
+    if not page:
+        return "Página no encontrada", 404
+
+    return render_template(
+        "section.html",
+        page=page,
+        current_section=section
     )
 
 

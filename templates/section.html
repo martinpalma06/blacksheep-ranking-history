@@ -1,0 +1,87 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0908">
+    <title>Black Sheep | {{ page.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="top">
+    <a class="brand" href="/">
+        <img class="brand-logo" src="{{ url_for('static', filename='images/black-sheep-emblem.webp') }}" alt="Black Sheep">
+        <span class="brand-copy">
+            <b>BLACK SHEEP</b>
+            <small>AMONG SHEEP, WE ARE WOLVES</small>
+        </span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="/">Inicio</a>
+        <a href="/ranking">Ranking</a>
+        <a href="/torneos">Torneos</a>
+        <a href="/miembros">Miembros</a>
+        <a href="/capitanes">Capitanes</a>
+        <a href="/descargas">Descargas</a>
+        <a href="/noticias">Noticias</a>
+    </nav>
+
+    <a class="voobly-link" href="https://www.voobly.com/" target="_blank" rel="noopener">
+        <span class="voobly-dot"></span> VOOBLY ↗
+    </a>
+</header>
+
+<main class="wrap">
+
+    <section class="hero section-hero">
+        <div class="hero-copy">
+            <small class="eyebrow">{{ page.subtitle }}</small>
+            <h1>{{ page.title|upper }}<br><em>BLACK SHEEP.</em></h1>
+            <p>{{ page.description }}</p>
+            <div class="hero-actions">
+                <a class="primary-action" href="/">VOLVER AL INICIO <span>↗</span></a>
+                <a class="secondary-action" href="/ranking">VER RANKING</a>
+            </div>
+        </div>
+
+        <div class="hero-art">
+            <div class="hero-art-glow"></div>
+            <img class="hero-crest"
+                 src="{{ url_for('static', filename='images/black-sheep-crest.webp') }}"
+                 alt="Escudo Black Sheep">
+            <span class="crest-caption">BSh · {{ page.number }}</span>
+        </div>
+    </section>
+
+    <section class="coming-sections section-content">
+        <div class="section-heading">
+            <div>
+                <small class="eyebrow">{{ page.subtitle }}</small>
+                <h2>{{ page.title|upper }} <em>· BSh</em></h2>
+                <p class="section-note">{{ page.description }}</p>
+            </div>
+            <span class="section-index">{{ page.number }} / BLACK SHEEP</span>
+        </div>
+
+        <div class="coming-panel">
+            <span class="coming-symbol">✦</span>
+            <div>
+                <strong>SECCIÓN EN DESARROLLO</strong>
+                <p>Estamos preparando este espacio. Pronto encontrarás aquí novedades y contenido de Black Sheep.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span>BLACK SHEEP · BSh</span>
+        <span>AMONG SHEEP, WE ARE WOLVES</span>
+        <span>OFFICIAL CLAN PORTAL</span>
+    </footer>
+
+</main>
+
+</body>
+</html>
