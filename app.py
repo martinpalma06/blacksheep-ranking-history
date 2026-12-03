@@ -3,13 +3,13 @@ import os
 from pathlib import Path
 
 from flask import Flask, render_template, jsonify
+
 from sqlalchemy import (
     create_engine,
     MetaData,
     Table,
     Column,
     Integer,
-    BigInteger,
     Text,
     DateTime,
     ForeignKey,
@@ -17,6 +17,7 @@ from sqlalchemy import (
     select,
     func,
 )
+
 from sqlalchemy.engine import URL
 
 
@@ -32,21 +33,37 @@ DB_PATH = BASE_DIR / "data" / "blacksheep.db"
 
 def db_url():
     """
-    En local utiliza la misma SQLite que collector_local.py.
-    En Render utiliza DATABASE_URL de PostgreSQL.
+    LOCAL:
+        Utiliza data/blacksheep.db
+
+    RENDER:
+        Utiliza DATABASE_URL de PostgreSQL (Neon).
     """
 
     url = os.environ.get("DATABASE_URL")
 
+    # --------------------------------------------------------
+    # SQLITE LOCAL
+    # --------------------------------------------------------
+
     if not url:
-        DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+        DB_PATH.parent.mkdir(
+            parents=True,
+            exist_ok=True
+        )
 
         return URL.create(
             "sqlite",
             database=str(DB_PATH)
         )
 
+    # --------------------------------------------------------
+    # NORMALIZAR POSTGRESQL
+    # --------------------------------------------------------
+
     if url.startswith("postgres://"):
+
         url = url.replace(
             "postgres://",
             "postgresql+psycopg://",
@@ -54,6 +71,7 @@ def db_url():
         )
 
     elif url.startswith("postgresql://"):
+
         url = url.replace(
             "postgresql://",
             "postgresql+psycopg://",
@@ -65,12 +83,29 @@ def db_url():
 
 DATABASE_URL = db_url()
 
+# Detectar SQLite sin utilizar propiedades de URL
+# sobre una cadena de texto.
+
+es_sqlite = (
+    isinstance(DATABASE_URL, URL)
+    and DATABASE_URL.drivername == "sqlite"
+) or (
+    isinstance(DATABASE_URL, str)
+    and DATABASE_URL.startswith("sqlite")
+)
+
+
+# ============================================================
+# MOTOR DE BASE DE DATOS
+# ============================================================
+
 engine = create_engine(
     DATABASE_URL,
     pool_pre_ping=True,
+
     connect_args=(
         {"check_same_thread": False}
-        if DATABASE_URL.drivername == "sqlite"
+        if es_sqlite
         else {}
     )
 )
@@ -81,6 +116,7 @@ engine = create_engine(
 # ============================================================
 
 metadata = MetaData()
+
 
 captures = Table(
     "captures",
@@ -197,6 +233,7 @@ ranking_records = Table(
 # ============================================================
 
 def init_db():
+
     metadata.create_all(engine)
 
     print("Base de datos preparada.")
@@ -221,7 +258,9 @@ def index():
                 captures.c.captured_at,
                 captures.c.record_count
             )
-            .order_by(captures.c.captured_at.desc())
+            .order_by(
+                captures.c.captured_at.desc()
+            )
             .limit(1)
         ).mappings().first()
 
@@ -243,11 +282,15 @@ def index():
                 .where(
                     ranking_records.c.capture_id == latest["id"]
                 )
-                .order_by(ranking_records.c.position)
+                .order_by(
+                    ranking_records.c.position
+                )
             ).mappings().all()
 
         total_captures = conn.execute(
-            select(func.count()).select_from(captures)
+            select(
+                func.count()
+            ).select_from(captures)
         ).scalar_one()
 
     return render_template(
@@ -273,11 +316,14 @@ def api_latest():
                 captures.c.captured_at,
                 captures.c.record_count
             )
-            .order_by(captures.c.captured_at.desc())
+            .order_by(
+                captures.c.captured_at.desc()
+            )
             .limit(1)
         ).mappings().first()
 
         if not latest:
+
             return jsonify({
                 "capture": None,
                 "records": []
@@ -297,12 +343,17 @@ def api_latest():
             .where(
                 ranking_records.c.capture_id == latest["id"]
             )
-            .order_by(ranking_records.c.position)
+            .order_by(
+                ranking_records.c.position
+            )
         ).mappings().all()
 
     return jsonify({
         "capture": dict(latest),
-        "records": [dict(row) for row in rows]
+        "records": [
+            dict(row)
+            for row in rows
+        ]
     })
 
 
@@ -334,7 +385,9 @@ def player_history(player_id):
             .where(
                 ranking_records.c.player_id == player_id
             )
-            .order_by(captures.c.captured_at)
+            .order_by(
+                captures.c.captured_at
+            )
         ).mappings().all()
 
     return jsonify([
@@ -354,6 +407,8 @@ if __name__ == "__main__":
 
     app.run(
         host="0.0.0.0",
-        port=int(os.environ.get("PORT", 10000)),
+        port=int(
+            os.environ.get("PORT", 10000)
+        ),
         debug=False
     )
