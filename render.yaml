@@ -1,0 +1,33 @@
+databases:
+  - name: blacksheep-db
+    databaseName: blacksheep
+    user: blacksheep
+    plan: basic-256mb
+
+services:
+  - type: web
+    name: blacksheep-ranking
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: blacksheep-db
+          property: connectionString
+
+  - type: cron
+    name: blacksheep-voobly-collector
+    runtime: docker
+    plan: starter
+    schedule: "0 * * * *"
+    dockerfilePath: ./Dockerfile
+    dockerCommand: python collector.py
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: blacksheep-db
+          property: connectionString
+      - key: VOOBLY_STATE_PATH
+        value: /etc/secrets/voobly_state.json
