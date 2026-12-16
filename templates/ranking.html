@@ -8,8 +8,9 @@
     <title>Black Sheep | Ranking</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
+<body class="{% if export_mode %}ranking-export{% endif %}">
 
+{% if not export_mode %}
 <header class="top">
     <a class="brand" href="/">
         <img class="brand-logo" src="{{ url_for('static', filename='images/black-sheep-emblem.webp') }}" alt="Black Sheep">
@@ -31,9 +32,11 @@
         <span class="voobly-dot"></span> VOOBLY ↗
     </a>
 </header>
+{% endif %}
 
 <main class="wrap">
 
+    {% if not export_mode %}
     <section class="hero ranking-hero">
         <div class="hero-copy">
             <small class="eyebrow">BLACK SHEEP · COMPETITIVE LADDER</small>
@@ -60,8 +63,10 @@
              src="{{ url_for('static', filename='images/black-sheep-crest.webp') }}"
              alt="Escudo Black Sheep">
     </section>
+    {% endif %}
 
     <section class="rankings">
+        {% if not export_mode %}
         <div class="section-heading">
             <div>
                 <small class="eyebrow">COMPETITIVE LADDER</small>
@@ -78,6 +83,7 @@
                 </select>
             </div>
         </div>
+        {% endif %}
 
         {% set onevone = records|selectattr('ladder', 'equalto', 'RM - 1v1')|sort(attribute='rating', reverse=true)|list %}
         {% set teamgames = records|selectattr('ladder', 'equalto', 'RM - Team Games')|sort(attribute='rating', reverse=true)|list %}
@@ -87,6 +93,7 @@
                 ('RM - 1v1', 'RM 1v1', 'INDIVIDUAL LADDER', onevone),
                 ('RM - Team Games', 'RM TEAM GAMES', 'TEAM LADDER', teamgames)
             ] %}
+            {% if not export_mode or mode == export_mode %}
             <article class="ranking-card" data-ranking="{{ mode }}">
                 <div class="card-top">
                     <div>
@@ -96,6 +103,7 @@
                     <span class="player-count">{{ players|length }} registros</span>
                 </div>
 
+                {% if not export_mode %}
                 <div class="podium-preview">
                     {% for r in players[:3] %}
                     <div class="preview-row" data-name="{{ r.player_name|lower }}">
@@ -112,8 +120,9 @@
                     <span>Ver ranking completo</span>
                     <span class="toggle-icon">＋</span>
                 </button>
+                {% endif %}
 
-                <div class="full-ranking" hidden>
+                <div class="full-ranking" {% if not export_mode %}hidden{% endif %}>
                     <div class="tablebox">
                         <table>
                             <thead>
@@ -146,15 +155,18 @@
                     </div>
                 </div>
             </article>
+            {% endif %}
             {% endfor %}
         </div>
     </section>
 
+    {% if not export_mode %}
     <footer>
         <span>BLACK SHEEP · BSh</span>
         <span>AMONG SHEEP, WE ARE WOLVES</span>
         <span>{% if latest %}Última captura: {{ latest.captured_at }}{% else %}Esperando primera captura{% endif %}</span>
     </footer>
+    {% endif %}
 
 </main>
 

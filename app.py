@@ -309,7 +309,39 @@ def ranking():
         "ranking.html",
         latest=latest,
         records=records,
-        total_captures=total_captures
+        total_captures=total_captures,
+        export_mode=None
+    )
+
+
+# ============================================================
+# VISTAS DE EXPORTACION: MISMAS TABLAS DEL PORTAL
+# ============================================================
+
+@app.route("/ranking/imagen/<mode_slug>")
+def ranking_image(mode_slug):
+
+    modes = {
+        "rm-1v1": "RM - 1v1",
+        "team-games": "RM - Team Games"
+    }
+
+    export_mode = modes.get(mode_slug)
+
+    if not export_mode:
+        return "Modalidad no encontrada", 404
+
+    latest, records, total_captures = get_ranking_data()
+
+    if not latest or not records:
+        return "Todavia no hay una captura disponible", 404
+
+    return render_template(
+        "ranking.html",
+        latest=latest,
+        records=records,
+        total_captures=total_captures,
+        export_mode=export_mode
     )
 
 

@@ -702,3 +702,41 @@ footer {
         align-items: flex-start;
     }
 }
+
+
+/* EXPORTACION DE LAS TABLAS REALES DEL RANKING */
+body.ranking-export {
+    min-width: 900px;
+    background: #0a0908;
+}
+
+.ranking-export .wrap {
+    width: 100%;
+    max-width: 1180px;
+    padding: 28px 34px;
+    box-sizing: border-box;
+}
+
+.ranking-export .rankings {
+    padding: 0;
+    border: 0;
+}
+
+.ranking-export .ranking-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+}
+
+.ranking-export .ranking-card {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ranking-export .tablebox {
+    overflow: visible;
+}
+
+.ranking-export table {
+    width: 100%;
+    min-width: 0;
+}
