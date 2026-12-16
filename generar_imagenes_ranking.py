@@ -68,20 +68,26 @@ def main():
                         f"No se pudo abrir {url} (HTTP {status})."
                     )
 
-                page.locator(".ranking-card").wait_for(
-                    state="visible",
-                    timeout=30000
+                card = page.locator(".ranking-card")
+                card.wait_for(state="visible", timeout=30000)
+
+                # En exportación la tabla debe estar abierta y contener filas.
+                table = card.locator(".full-ranking")
+                table.wait_for(state="visible", timeout=30000)
+                page.locator(".ranking-card tbody tr").first.wait_for(
+                    state="visible", timeout=30000
                 )
 
                 page.evaluate("document.fonts.ready")
-                page.wait_for_timeout(800)
+                page.wait_for_timeout(500)
 
-                card = page.locator(".ranking-card")
                 destino = OUTPUT_DIR / filename
                 card.screenshot(
                     path=str(destino),
-                    animations="disabled"
+                    animations="disabled",
+                    timeout=60000
                 )
+                print("Filas capturadas:", card.locator("tbody tr").count())
 
                 print("Imagen creada:", destino)
 

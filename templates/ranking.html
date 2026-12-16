@@ -170,6 +170,8 @@
 
 </main>
 
+{% if not export_mode %}
 <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endif %}
 </body>
 </html>
